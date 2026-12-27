@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#0b0d12" />
+  <meta name="theme-color" content="#100b12" />
   <title>Для тебя</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
       color-scheme: dark;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: #0b0d12;
+      background: #100b12;
       color: #fff;
     }
 
@@ -25,7 +25,7 @@
       padding: 24px;
       overflow: hidden;
       background:
-        radial-gradient(ellipse at 50% 42%, #25203b 0, #11121c 42%, #0b0d12 78%);
+        radial-gradient(ellipse at 50% 43%, #41202c 0, #21131d 40%, #100b12 78%);
     }
 
     button {
@@ -48,12 +48,12 @@
     }
 
     .open-button:focus-visible, .control:focus-visible {
-      outline: 2px solid #f8a8d2;
+      outline: 2px solid #ffb2c1;
       outline-offset: 3px;
     }
 
     .stage {
-      width: min(100%, 420px);
+      width: min(100%, 440px);
       text-align: center;
     }
 
@@ -61,140 +61,67 @@
 
     .art {
       position: relative;
-      width: 190px;
-      height: 190px;
-      margin: 0 auto 28px;
+      width: 240px;
+      height: 250px;
+      margin: 0 auto 18px;
       display: grid;
       place-items: center;
     }
 
-    .glow {
+    .rose-glow {
       position: absolute;
-      width: 150px;
-      height: 150px;
+      width: 170px;
+      height: 170px;
+      top: 18px;
       border-radius: 50%;
-      background: #68e6d033;
-      filter: blur(28px);
-      animation: glow 2.4s ease-in-out infinite alternate;
+      background: #fa526c38;
+      filter: blur(30px);
+      opacity: 0;
     }
 
-    .creature {
+    .rose {
       position: relative;
       z-index: 1;
-      width: 112px;
-      height: 130px;
-      display: grid;
-      place-items: center;
-      animation: bob 2.2s ease-in-out infinite;
+      width: 200px;
+      height: 240px;
+      overflow: visible;
+      filter: drop-shadow(0 10px 18px #dd36544d);
     }
 
-    .body-shape {
-      position: absolute;
-      top: 26px;
-      width: 88px;
-      height: 91px;
-      border: 1px solid #c1fff077;
-      border-radius: 48% 52% 44% 56% / 55% 48% 52% 45%;
-      background:
-        radial-gradient(ellipse at 32% 25%, #dcfff2 0, #9ff4df 12%, transparent 42%),
-        linear-gradient(145deg, #72dfd1 4%, #72aee5 62%, #9779dc 100%);
-      box-shadow: inset -10px -10px 20px #3459a866, 0 0 26px #6de5d677;
-      animation: wobble 4s ease-in-out infinite;
+    .stem, .leaf, .petal {
+      transform-box: fill-box;
+      transform-origin: center;
     }
 
-    .feeler {
+    .stem, .leaf { opacity: 0; }
+    .petal { opacity: 0; }
+
+    .dust {
       position: absolute;
       z-index: 2;
-      top: 10px;
-      left: 56px;
-      width: 3px;
-      height: 27px;
-      border-radius: 4px;
-      background: linear-gradient(#9aeede, #d9fff0);
-      transform: rotate(18deg);
-      transform-origin: bottom;
-      animation: sway 2s ease-in-out infinite alternate;
-    }
-
-    .feeler::after {
-      content: "";
-      position: absolute;
-      top: -6px;
-      left: -4px;
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: #fff0b8;
-      box-shadow: 0 0 12px 3px #ffe9a977;
-    }
-
-    .face {
-      position: absolute;
-      z-index: 3;
-      top: 58px;
-      left: 0;
-      width: 100%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .eye {
-      width: 8px;
-      height: 12px;
-      border-radius: 50%;
-      background: #263458;
-      box-shadow: inset 2px 1px 0 #fff;
-    }
-
-    .smile {
-      position: absolute;
-      top: 20px;
       left: 50%;
-      width: 12px;
-      height: 6px;
-      border-bottom: 2px solid #34476a;
-      border-radius: 0 0 50% 50%;
-      transform: translateX(-50%);
-    }
-
-    .cheek {
-      position: absolute;
-      top: 77px;
-      width: 12px;
-      height: 6px;
+      top: 48%;
+      width: var(--size, 5px);
+      height: var(--size, 5px);
       border-radius: 50%;
-      background: #ffb5c588;
-      filter: blur(1px);
+      background: var(--color, #ffd5a3);
+      box-shadow: 0 0 10px 2px var(--color, #ffd5a3);
+      opacity: 0;
+      transform: translate(var(--x), var(--y)) scale(.2);
     }
-
-    .cheek.left { left: 24px; }
-    .cheek.right { right: 24px; }
-
-    .foot {
-      position: absolute;
-      z-index: 0;
-      bottom: 8px;
-      width: 25px;
-      height: 14px;
-      border-radius: 50%;
-      background: linear-gradient(90deg, #72cfd1, #8d9ce7);
-    }
-
-    .foot.left { left: 22px; transform: rotate(-14deg); }
-    .foot.right { right: 22px; transform: rotate(14deg); }
 
     .sparkle {
       position: absolute;
-      color: #d8fff3;
-      font-size: 20px;
-      animation: twinkle 1.8s ease-in-out infinite alternate;
+      z-index: 3;
+      color: #ffe1b5;
+      font-size: 17px;
+      opacity: 0;
     }
 
-    .sparkle.one { top: 18px; left: 22px; }
-    .sparkle.two { right: 12px; top: 48px; animation-delay: .6s; }
-    .sparkle.three { bottom: 18px; left: 42px; animation-delay: 1s; }
+    .sparkle.one { top: 40px; left: 28px; }
+    .sparkle.two { top: 75px; right: 18px; }
+    .sparkle.three { bottom: 32px; left: 42px; }
+    .sparkle.four { bottom: 62px; right: 28px; }
 
     .message {
       margin: 0;
@@ -206,8 +133,10 @@
 
     .subtext {
       margin: 12px 0 0;
-      color: #d8d4e4;
-      font-size: 16px;
+      color: #f1dce1;
+      font-size: 17px;
+      line-height: 1.5;
+      text-wrap: balance;
     }
 
     .controls {
@@ -215,73 +144,97 @@
       justify-content: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 28px;
+      margin-top: 26px;
     }
 
     .control { padding: 10px 16px; }
 
-    .stage.is-visible .art {
-      animation: object-arrive 950ms cubic-bezier(.18, .89, .32, 1.28) both;
-    }
-
-    .stage.is-visible .message {
-      animation: text-fly-in 750ms 480ms cubic-bezier(.2, .75, .25, 1) both;
-    }
-
-    .stage.is-visible .subtext {
-      animation: text-fly-up 700ms 760ms cubic-bezier(.2, .75, .25, 1) both;
-    }
-
-    .stage.is-visible .controls {
-      animation: appear 600ms 1050ms both;
-    }
-
+    .stage.is-visible .rose-glow { animation: glow-in 1.2s 500ms ease-out both, glow-pulse 3s 1.7s ease-in-out infinite alternate; }
+    .stage.is-visible .stem { animation: stem-grow 700ms 300ms cubic-bezier(.2,.8,.3,1) both; }
+    .stage.is-visible .leaf.left { animation: leaf-open 550ms 760ms ease-out both; }
+    .stage.is-visible .leaf.right { animation: leaf-open 550ms 900ms ease-out both; }
+    .stage.is-visible .petal-outer-left { animation: petal-left 700ms 900ms cubic-bezier(.2,.8,.25,1.2) both; }
+    .stage.is-visible .petal-outer-right { animation: petal-right 700ms 1050ms cubic-bezier(.2,.8,.25,1.2) both; }
+    .stage.is-visible .petal-mid-left { animation: petal-left 650ms 1220ms cubic-bezier(.2,.8,.25,1.2) both; }
+    .stage.is-visible .petal-mid-right { animation: petal-right 650ms 1370ms cubic-bezier(.2,.8,.25,1.2) both; }
+    .stage.is-visible .petal-inner-left { animation: petal-left 600ms 1540ms cubic-bezier(.2,.8,.25,1.2) both; }
+    .stage.is-visible .petal-inner-right { animation: petal-right 600ms 1660ms cubic-bezier(.2,.8,.25,1.2) both; }
+    .stage.is-visible .petal-center { animation: petal-center 650ms 1810ms cubic-bezier(.2,.8,.25,1.2) both; }
+    .stage.is-visible .dust { animation: dust-gather 950ms var(--delay) cubic-bezier(.18,.72,.25,1) both; }
+    .stage.is-visible .sparkle { animation: sparkle-in 500ms var(--delay, 1.7s) ease-out both, twinkle 1.6s 2.2s ease-in-out infinite alternate; }
+    .stage.is-visible .message { animation: text-fly-in 800ms 2050ms cubic-bezier(.18,.8,.25,1) both; }
+    .stage.is-visible .subtext { animation: text-fly-up 750ms 2390ms cubic-bezier(.18,.8,.25,1) both; }
+    .stage.is-visible .controls { animation: fade-up 600ms 2750ms both; }
     .stage.is-dissolving { animation: dissolve 700ms ease-in forwards; }
 
-    @keyframes object-arrive {
-      from { opacity: 0; transform: translateY(75px) scale(.35) rotate(-18deg); filter: blur(12px); }
-      72% { opacity: 1; transform: translateY(-8px) scale(1.08) rotate(4deg); filter: blur(0); }
+    @keyframes stem-grow {
+      from { opacity: 0; transform: scaleY(.08) translateY(24px); filter: blur(5px); }
+      to { opacity: 1; transform: scaleY(1) translateY(0); filter: blur(0); }
+    }
+
+    @keyframes leaf-open {
+      from { opacity: 0; transform: scale(.1) rotate(-40deg); }
+      to { opacity: 1; transform: scale(1) rotate(0); }
+    }
+
+    @keyframes petal-left {
+      0% { opacity: 0; transform: translate(-42px, 32px) rotate(-38deg) scale(.15); filter: blur(6px); }
+      72% { opacity: 1; transform: translate(4px, -3px) rotate(5deg) scale(1.08); filter: blur(0); }
+      100% { opacity: 1; transform: translate(0) rotate(0) scale(1); }
+    }
+
+    @keyframes petal-right {
+      0% { opacity: 0; transform: translate(42px, 32px) rotate(38deg) scale(.15); filter: blur(6px); }
+      72% { opacity: 1; transform: translate(-4px, -3px) rotate(-5deg) scale(1.08); filter: blur(0); }
+      100% { opacity: 1; transform: translate(0) rotate(0) scale(1); }
+    }
+
+    @keyframes petal-center {
+      from { opacity: 0; transform: translateY(-20px) scale(.1) rotate(-24deg); filter: blur(6px); }
+      75% { opacity: 1; transform: translateY(2px) scale(1.08) rotate(4deg); filter: blur(0); }
       to { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
     }
 
-    @keyframes glow {
-      from { transform: scale(.85); opacity: .6; }
-      to { transform: scale(1.12); opacity: 1; }
+    @keyframes dust-gather {
+      0% { opacity: 0; transform: translate(var(--x), var(--y)) scale(.15); }
+      22% { opacity: .95; }
+      82% { opacity: .9; }
+      100% { opacity: 0; transform: translate(0, 0) scale(.05); }
+    }
+
+    @keyframes sparkle-in {
+      from { opacity: 0; transform: scale(.1) rotate(-35deg); }
+      to { opacity: .9; transform: scale(1) rotate(0); }
     }
 
     @keyframes twinkle {
-      from { opacity: .35; transform: scale(.8) rotate(-12deg); }
-      to { opacity: 1; transform: scale(1.15) rotate(12deg); }
+      from { opacity: .45; transform: scale(.85) rotate(-8deg); }
+      to { opacity: 1; transform: scale(1.15) rotate(8deg); }
     }
 
-    @keyframes bob {
-      0%, 100% { translate: 0 0; }
-      50% { translate: 0 -4px; }
+    @keyframes glow-in {
+      from { opacity: 0; transform: scale(.45); }
+      to { opacity: .9; transform: scale(1); }
     }
 
-    @keyframes wobble {
-      0%, 100% { border-radius: 48% 52% 44% 56% / 55% 48% 52% 45%; }
-      50% { border-radius: 54% 46% 52% 48% / 48% 56% 44% 52%; }
-    }
-
-    @keyframes sway {
-      from { rotate: -8deg; }
-      to { rotate: 12deg; }
+    @keyframes glow-pulse {
+      from { opacity: .55; transform: scale(.94); }
+      to { opacity: .95; transform: scale(1.08); }
     }
 
     @keyframes text-fly-in {
-      from { opacity: 0; transform: translateX(-55px) scale(.96); filter: blur(5px); }
+      from { opacity: 0; transform: translateX(-44px) scale(.97); filter: blur(5px); }
       to { opacity: 1; transform: translateX(0) scale(1); filter: blur(0); }
     }
 
     @keyframes text-fly-up {
-      from { opacity: 0; transform: translateY(24px); filter: blur(4px); }
+      from { opacity: 0; transform: translateY(22px); filter: blur(4px); }
       to { opacity: 1; transform: translateY(0); filter: blur(0); }
     }
 
-    @keyframes appear {
-      from { opacity: 0; translate: 0 14px; }
-      to { opacity: 1; translate: 0 0; }
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     @keyframes dissolve {
@@ -302,27 +255,53 @@
 
   <main class="stage" id="stage" aria-live="polite" hidden>
     <div class="art" aria-hidden="true">
-      <div class="glow"></div>
-      <span class="sparkle one">✦</span>
-      <span class="sparkle two">✧</span>
-      <span class="sparkle three">✦</span>
-      <div class="creature">
-        <div class="foot left"></div>
-        <div class="foot right"></div>
-        <div class="body-shape"></div>
-        <div class="feeler"></div>
-        <div class="face">
-          <span class="eye"></span>
-          <span class="eye"></span>
-          <span class="smile"></span>
-        </div>
-        <span class="cheek left"></span>
-        <span class="cheek right"></span>
-      </div>
+      <div class="rose-glow"></div>
+      <span class="sparkle one" style="--delay: 1.8s">✦</span>
+      <span class="sparkle two" style="--delay: 1.95s">✧</span>
+      <span class="sparkle three" style="--delay: 2.1s">✦</span>
+      <span class="sparkle four" style="--delay: 2.25s">✧</span>
+      <span class="dust" style="--x: -88px; --y: -74px; --delay: 450ms; --size: 4px"></span>
+      <span class="dust" style="--x: -54px; --y: -96px; --delay: 520ms; --size: 3px; --color: #ff9eae"></span>
+      <span class="dust" style="--x: 64px; --y: -88px; --delay: 610ms; --size: 5px"></span>
+      <span class="dust" style="--x: 92px; --y: -42px; --delay: 680ms; --size: 3px; --color: #ff8fa5"></span>
+      <span class="dust" style="--x: -102px; --y: 6px; --delay: 730ms; --size: 4px; --color: #ffc0b2"></span>
+      <span class="dust" style="--x: 100px; --y: 18px; --delay: 790ms; --size: 4px"></span>
+      <span class="dust" style="--x: -72px; --y: 66px; --delay: 860ms; --size: 3px; --color: #ff91a8"></span>
+      <span class="dust" style="--x: 76px; --y: 78px; --delay: 920ms; --size: 5px"></span>
+      <span class="dust" style="--x: -40px; --y: 102px; --delay: 990ms; --size: 3px; --color: #ffc0b2"></span>
+      <span class="dust" style="--x: 42px; --y: 108px; --delay: 1060ms; --size: 4px; --color: #ff8fa5"></span>
+      <svg class="rose" viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="stemGradient" x1="102" y1="126" x2="104" y2="229" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#7CD18C"/><stop offset="1" stop-color="#327B55"/>
+          </linearGradient>
+          <linearGradient id="leafGradient" x1="80" y1="155" x2="126" y2="188" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#B3E995"/><stop offset="1" stop-color="#43885B"/>
+          </linearGradient>
+          <linearGradient id="petalLight" x1="68" y1="67" x2="102" y2="118" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#FFB1BC"/><stop offset=".55" stop-color="#F34F70"/><stop offset="1" stop-color="#B7194B"/>
+          </linearGradient>
+          <linearGradient id="petalDark" x1="126" y1="70" x2="94" y2="119" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#FF9DAE"/><stop offset=".55" stop-color="#E83965"/><stop offset="1" stop-color="#98143E"/>
+          </linearGradient>
+        </defs>
+        <path class="stem" d="M101 113C100 151 106 186 102 227" stroke="url(#stemGradient)" stroke-width="7" stroke-linecap="round"/>
+        <path class="leaf left" d="M101 172C74 145 52 151 50 161C65 181 83 187 102 179" fill="url(#leafGradient)" stroke="#B3E995" stroke-width="1.5"/>
+        <path class="leaf right" d="M103 194C124 165 147 167 151 177C139 197 121 205 103 201" fill="url(#leafGradient)" stroke="#B3E995" stroke-width="1.5"/>
+        <path d="M54 161C70 166 84 172 99 178" stroke="#D2F3A9" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>
+        <path d="M147 177C132 183 118 192 106 199" stroke="#D2F3A9" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>
+        <path class="petal petal-outer-left" d="M101 112C77 110 54 95 59 72C63 53 80 43 94 52C108 61 108 83 101 112Z" fill="url(#petalLight)" stroke="#FFD0D2" stroke-opacity=".55" stroke-width="1.5"/>
+        <path class="petal petal-outer-right" d="M101 112C125 111 148 96 143 73C139 53 122 43 108 52C94 61 94 84 101 112Z" fill="url(#petalDark)" stroke="#FFC1CB" stroke-opacity=".5" stroke-width="1.5"/>
+        <path class="petal petal-mid-left" d="M101 111C81 105 71 88 78 69C84 54 98 55 105 68C112 80 108 96 101 111Z" fill="url(#petalDark)" stroke="#FFD0D2" stroke-opacity=".58" stroke-width="1.5"/>
+        <path class="petal petal-mid-right" d="M101 111C121 105 131 88 124 69C118 54 104 55 97 68C90 80 94 96 101 111Z" fill="url(#petalLight)" stroke="#FFC1CB" stroke-opacity=".6" stroke-width="1.5"/>
+        <path class="petal petal-inner-left" d="M101 109C88 100 87 83 95 72C100 65 108 70 109 80C111 90 107 101 101 109Z" fill="#FF92A7" stroke="#FFD8D8" stroke-opacity=".65" stroke-width="1.4"/>
+        <path class="petal petal-inner-right" d="M101 109C114 100 115 83 107 72C102 65 94 70 93 80C91 90 95 101 101 109Z" fill="#D82E5A" stroke="#FFB8C2" stroke-opacity=".65" stroke-width="1.4"/>
+        <path class="petal petal-center" d="M101 108C94 101 96 87 102 81C108 87 109 100 101 108Z" fill="#FF6F89" stroke="#FFD5D7" stroke-width="1.2"/>
+      </svg>
     </div>
 
-    <h1 class="message">Прости меня, пожалуйста.</h1>
-    <p class="subtext">Я всё ещё люблю тебя.</p>
+    <h1 class="message">Ты настолько красивая,</h1>
+    <p class="subtext">что даже эта роза — ничто перед тобой.</p>
 
     <div class="controls">
       <button class="control" id="backBtn" type="button">Назад</button>
@@ -335,8 +314,8 @@
     const tg = window.Telegram?.WebApp;
     tg?.ready();
     tg?.expand();
-    tg?.setHeaderColor?.("#0b0d12");
-    tg?.setBackgroundColor?.("#0b0d12");
+    tg?.setHeaderColor?.("#100b12");
+    tg?.setBackgroundColor?.("#100b12");
 
     const openBtn = document.getElementById("openBtn");
     const stage = document.getElementById("stage");
