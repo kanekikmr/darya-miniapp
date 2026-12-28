@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#100b12" />
-  <title>Для тебя</title>
+  <meta name="theme-color" content="#111026" />
+  <title>Ты справилась!</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
       color-scheme: dark;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: #100b12;
+      background: #111026;
       color: #fff;
     }
 
@@ -22,10 +22,10 @@
       min-height: 100svh;
       display: grid;
       place-items: center;
-      padding: 24px;
+      padding: 22px;
       overflow: hidden;
       background:
-        radial-gradient(ellipse at 50% 43%, #41202c 0, #21131d 40%, #100b12 78%);
+        radial-gradient(ellipse at 50% 38%, #39305d 0, #211d3c 37%, #111026 78%);
     }
 
     button {
@@ -35,7 +35,7 @@
     }
 
     .open-button, .control {
-      border: 1px solid #ffffff30;
+      border: 1px solid #ffffff35;
       border-radius: 999px;
       background: #ffffff12;
       padding: 12px 20px;
@@ -48,7 +48,7 @@
     }
 
     .open-button:focus-visible, .control:focus-visible {
-      outline: 2px solid #ffb2c1;
+      outline: 2px solid #ffe39a;
       outline-offset: 3px;
     }
 
@@ -61,79 +61,202 @@
 
     .art {
       position: relative;
-      width: 240px;
-      height: 250px;
-      margin: 0 auto 18px;
+      width: 250px;
+      height: 245px;
+      margin: 0 auto 12px;
       display: grid;
       place-items: center;
+      perspective: 700px;
     }
 
-    .rose-glow {
+    .halo {
       position: absolute;
-      width: 170px;
-      height: 170px;
-      top: 18px;
+      width: 190px;
+      height: 190px;
       border-radius: 50%;
-      background: #fa526c38;
-      filter: blur(30px);
+      background: #ffd86a30;
+      filter: blur(35px);
       opacity: 0;
     }
 
-    .rose {
-      position: relative;
+    .certificate {
+      position: absolute;
       z-index: 1;
-      width: 200px;
-      height: 240px;
-      overflow: visible;
-      filter: drop-shadow(0 10px 18px #dd36544d);
+      width: 154px;
+      height: 182px;
+      top: 31px;
+      left: 48px;
+      border: 1px solid #fff0c5;
+      border-radius: 13px;
+      background: linear-gradient(145deg, #fff8df, #f8d98a 68%, #e8b957);
+      box-shadow: 0 15px 40px #09071988, inset 0 0 0 6px #fff4d9aa;
+      transform: rotate(-5deg);
+      opacity: 0;
     }
 
-    .stem, .leaf, .petal {
-      transform-box: fill-box;
-      transform-origin: center;
+    .cert-inner {
+      position: absolute;
+      inset: 14px;
+      border: 1px solid #bb8b3f99;
+      border-radius: 7px;
     }
 
-    .stem, .leaf { opacity: 0; }
-    .petal { opacity: 0; }
+    .cert-star {
+      position: absolute;
+      top: 21px;
+      left: 0;
+      width: 100%;
+      color: #b27b2f;
+      font-size: 19px;
+    }
 
-    .dust {
+    .cert-title {
+      position: absolute;
+      top: 53px;
+      left: 0;
+      width: 100%;
+      color: #674526;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+    }
+
+    .cert-line {
+      position: absolute;
+      left: 35px;
+      width: 84px;
+      height: 2px;
+      border-radius: 2px;
+      background: #b27b2f66;
+    }
+
+    .cert-line.one { top: 82px; }
+    .cert-line.two { top: 93px; left: 45px; width: 64px; }
+    .cert-seal {
+      position: absolute;
+      left: 57px;
+      bottom: 20px;
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border: 2px solid #c78d36;
+      border-radius: 50%;
+      color: #9c6428;
+      font-size: 16px;
+      box-shadow: 0 0 0 3px #dcae5b55;
+    }
+
+    .ribbon {
       position: absolute;
       z-index: 2;
-      left: 50%;
-      top: 48%;
-      width: var(--size, 5px);
-      height: var(--size, 5px);
-      border-radius: 50%;
-      background: var(--color, #ffd5a3);
-      box-shadow: 0 0 10px 2px var(--color, #ffd5a3);
+      top: 156px;
+      left: 155px;
+      width: 42px;
+      height: 60px;
+      background: linear-gradient(90deg, #f77a83, #d83a66);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+      filter: drop-shadow(0 5px 8px #170e2f66);
       opacity: 0;
-      transform: translate(var(--x), var(--y)) scale(.2);
+    }
+
+    .cap {
+      position: absolute;
+      z-index: 3;
+      top: 24px;
+      left: 72px;
+      width: 112px;
+      height: 76px;
+      opacity: 0;
+      transform-origin: center bottom;
+    }
+
+    .cap-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 112px;
+      height: 43px;
+      background: linear-gradient(145deg, #3c72cf, #25469d 65%, #1b347c);
+      clip-path: polygon(50% 0, 100% 48%, 50% 100%, 0 48%);
+      filter: drop-shadow(0 6px 6px #09071966);
+    }
+
+    .cap-base {
+      position: absolute;
+      top: 37px;
+      left: 24px;
+      width: 64px;
+      height: 19px;
+      border-radius: 4px 4px 50% 50%;
+      background: linear-gradient(#477de0, #24418f);
+    }
+
+    .tassel {
+      position: absolute;
+      top: 18px;
+      right: 4px;
+      width: 3px;
+      height: 44px;
+      border-radius: 3px;
+      background: #ffd86a;
+      transform: rotate(-22deg);
+      transform-origin: top;
+    }
+
+    .tassel::after {
+      content: "";
+      position: absolute;
+      bottom: -5px;
+      left: -3px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ffe59a;
+      box-shadow: 0 0 12px #ffd86a;
+    }
+
+    .confetti {
+      position: absolute;
+      z-index: 4;
+      top: 48%;
+      left: 50%;
+      width: var(--w, 7px);
+      height: var(--h, 12px);
+      border-radius: 2px;
+      background: var(--color);
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(.3);
     }
 
     .sparkle {
       position: absolute;
-      z-index: 3;
-      color: #ffe1b5;
-      font-size: 17px;
+      z-index: 5;
+      color: #ffe39a;
+      font-size: 20px;
       opacity: 0;
     }
 
-    .sparkle.one { top: 40px; left: 28px; }
-    .sparkle.two { top: 75px; right: 18px; }
-    .sparkle.three { bottom: 32px; left: 42px; }
-    .sparkle.four { bottom: 62px; right: 28px; }
+    .sparkle.one { top: 35px; left: 22px; }
+    .sparkle.two { top: 75px; right: 16px; }
+    .sparkle.three { bottom: 30px; left: 35px; }
+    .sparkle.four { bottom: 46px; right: 25px; }
 
     .message {
       margin: 0;
-      font-size: clamp(24px, 7vw, 34px);
-      line-height: 1.25;
-      font-weight: 700;
+      font-size: clamp(25px, 7vw, 35px);
+      line-height: 1.2;
+      font-weight: 800;
       text-wrap: balance;
+      background: linear-gradient(100deg, #fff7da, #ffd66f 45%, #fff0be 72%, #ffb6c1);
+      color: transparent;
+      background-clip: text;
+      -webkit-background-clip: text;
     }
 
     .subtext {
-      margin: 12px 0 0;
-      color: #f1dce1;
+      margin: 14px 0 0;
+      color: #eee9ff;
       font-size: 17px;
       line-height: 1.5;
       text-wrap: balance;
@@ -149,87 +272,72 @@
 
     .control { padding: 10px 16px; }
 
-    .stage.is-visible .rose-glow { animation: glow-in 1.2s 500ms ease-out both, glow-pulse 3s 1.7s ease-in-out infinite alternate; }
-    .stage.is-visible .stem { animation: stem-grow 700ms 300ms cubic-bezier(.2,.8,.3,1) both; }
-    .stage.is-visible .leaf.left { animation: leaf-open 550ms 760ms ease-out both; }
-    .stage.is-visible .leaf.right { animation: leaf-open 550ms 900ms ease-out both; }
-    .stage.is-visible .petal-outer-left { animation: petal-left 700ms 900ms cubic-bezier(.2,.8,.25,1.2) both; }
-    .stage.is-visible .petal-outer-right { animation: petal-right 700ms 1050ms cubic-bezier(.2,.8,.25,1.2) both; }
-    .stage.is-visible .petal-mid-left { animation: petal-left 650ms 1220ms cubic-bezier(.2,.8,.25,1.2) both; }
-    .stage.is-visible .petal-mid-right { animation: petal-right 650ms 1370ms cubic-bezier(.2,.8,.25,1.2) both; }
-    .stage.is-visible .petal-inner-left { animation: petal-left 600ms 1540ms cubic-bezier(.2,.8,.25,1.2) both; }
-    .stage.is-visible .petal-inner-right { animation: petal-right 600ms 1660ms cubic-bezier(.2,.8,.25,1.2) both; }
-    .stage.is-visible .petal-center { animation: petal-center 650ms 1810ms cubic-bezier(.2,.8,.25,1.2) both; }
-    .stage.is-visible .dust { animation: dust-gather 950ms var(--delay) cubic-bezier(.18,.72,.25,1) both; }
-    .stage.is-visible .sparkle { animation: sparkle-in 500ms var(--delay, 1.7s) ease-out both, twinkle 1.6s 2.2s ease-in-out infinite alternate; }
-    .stage.is-visible .message { animation: text-fly-in 800ms 2050ms cubic-bezier(.18,.8,.25,1) both; }
-    .stage.is-visible .subtext { animation: text-fly-up 750ms 2390ms cubic-bezier(.18,.8,.25,1) both; }
-    .stage.is-visible .controls { animation: fade-up 600ms 2750ms both; }
+    .stage.is-visible .halo { animation: halo-appear 1.2s 400ms ease-out both, halo-pulse 2.8s 1.6s ease-in-out infinite alternate; }
+    .stage.is-visible .certificate { animation: paper-unfurl 900ms 250ms cubic-bezier(.16,.85,.25,1.15) both; }
+    .stage.is-visible .ribbon { animation: ribbon-drop 650ms 700ms cubic-bezier(.2,.8,.25,1.2) both; }
+    .stage.is-visible .cap { animation: cap-arrive 800ms 950ms cubic-bezier(.17,.85,.25,1.3) both; }
+    .stage.is-visible .tassel { animation: tassel-swing 1.4s 1.7s ease-in-out infinite alternate; }
+    .stage.is-visible .confetti { animation: confetti-burst 1.5s var(--delay) cubic-bezier(.12,.72,.2,1) both; }
+    .stage.is-visible .sparkle { animation: sparkle-pop 550ms var(--delay) ease-out both, sparkle-twinkle 1.8s 2s ease-in-out infinite alternate; }
+    .stage.is-visible .message { animation: text-arrive 850ms 1550ms cubic-bezier(.16,.85,.25,1) both; }
+    .stage.is-visible .subtext { animation: text-arrive 750ms 1900ms cubic-bezier(.16,.85,.25,1) both; }
+    .stage.is-visible .controls { animation: fade-up 550ms 2300ms both; }
     .stage.is-dissolving { animation: dissolve 700ms ease-in forwards; }
 
-    @keyframes stem-grow {
-      from { opacity: 0; transform: scaleY(.08) translateY(24px); filter: blur(5px); }
-      to { opacity: 1; transform: scaleY(1) translateY(0); filter: blur(0); }
+    @keyframes paper-unfurl {
+      0% { opacity: 0; transform: translateY(36px) rotateX(-70deg) rotate(-12deg) scale(.72); filter: blur(8px); }
+      72% { opacity: 1; transform: translateY(-5px) rotateX(8deg) rotate(2deg) scale(1.04); filter: blur(0); }
+      100% { opacity: 1; transform: translateY(0) rotateX(0) rotate(-5deg) scale(1); }
     }
 
-    @keyframes leaf-open {
+    @keyframes ribbon-drop {
+      from { opacity: 0; transform: translateY(-35px) rotate(18deg) scale(.5); }
+      75% { opacity: 1; transform: translateY(5px) rotate(-5deg) scale(1.08); }
+      to { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
+    }
+
+    @keyframes cap-arrive {
+      0% { opacity: 0; transform: translateY(54px) rotate(-24deg) scale(.45); filter: blur(7px); }
+      68% { opacity: 1; transform: translateY(-8px) rotate(8deg) scale(1.08); filter: blur(0); }
+      100% { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
+    }
+
+    @keyframes tassel-swing {
+      from { transform: rotate(-22deg); }
+      to { transform: rotate(12deg); }
+    }
+
+    @keyframes confetti-burst {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(.25) rotate(0); }
+      12% { opacity: 1; }
+      72% { opacity: 1; }
+      100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(1) rotate(var(--spin)); }
+    }
+
+    @keyframes sparkle-pop {
       from { opacity: 0; transform: scale(.1) rotate(-40deg); }
-      to { opacity: 1; transform: scale(1) rotate(0); }
+      to { opacity: .95; transform: scale(1) rotate(0); }
     }
 
-    @keyframes petal-left {
-      0% { opacity: 0; transform: translate(-42px, 32px) rotate(-38deg) scale(.15); filter: blur(6px); }
-      72% { opacity: 1; transform: translate(4px, -3px) rotate(5deg) scale(1.08); filter: blur(0); }
-      100% { opacity: 1; transform: translate(0) rotate(0) scale(1); }
-    }
-
-    @keyframes petal-right {
-      0% { opacity: 0; transform: translate(42px, 32px) rotate(38deg) scale(.15); filter: blur(6px); }
-      72% { opacity: 1; transform: translate(-4px, -3px) rotate(-5deg) scale(1.08); filter: blur(0); }
-      100% { opacity: 1; transform: translate(0) rotate(0) scale(1); }
-    }
-
-    @keyframes petal-center {
-      from { opacity: 0; transform: translateY(-20px) scale(.1) rotate(-24deg); filter: blur(6px); }
-      75% { opacity: 1; transform: translateY(2px) scale(1.08) rotate(4deg); filter: blur(0); }
-      to { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
-    }
-
-    @keyframes dust-gather {
-      0% { opacity: 0; transform: translate(var(--x), var(--y)) scale(.15); }
-      22% { opacity: .95; }
-      82% { opacity: .9; }
-      100% { opacity: 0; transform: translate(0, 0) scale(.05); }
-    }
-
-    @keyframes sparkle-in {
-      from { opacity: 0; transform: scale(.1) rotate(-35deg); }
-      to { opacity: .9; transform: scale(1) rotate(0); }
-    }
-
-    @keyframes twinkle {
+    @keyframes sparkle-twinkle {
       from { opacity: .45; transform: scale(.85) rotate(-8deg); }
       to { opacity: 1; transform: scale(1.15) rotate(8deg); }
     }
 
-    @keyframes glow-in {
-      from { opacity: 0; transform: scale(.45); }
-      to { opacity: .9; transform: scale(1); }
+    @keyframes halo-appear {
+      from { opacity: 0; transform: scale(.4); }
+      to { opacity: .85; transform: scale(1); }
     }
 
-    @keyframes glow-pulse {
-      from { opacity: .55; transform: scale(.94); }
+    @keyframes halo-pulse {
+      from { opacity: .5; transform: scale(.94); }
       to { opacity: .95; transform: scale(1.08); }
     }
 
-    @keyframes text-fly-in {
-      from { opacity: 0; transform: translateX(-44px) scale(.97); filter: blur(5px); }
-      to { opacity: 1; transform: translateX(0) scale(1); filter: blur(0); }
-    }
-
-    @keyframes text-fly-up {
-      from { opacity: 0; transform: translateY(22px); filter: blur(4px); }
-      to { opacity: 1; transform: translateY(0); filter: blur(0); }
+    @keyframes text-arrive {
+      from { opacity: 0; transform: translateY(25px) scale(.97); filter: blur(5px); }
+      75% { opacity: 1; transform: translateY(-2px) scale(1.01); filter: blur(0); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     @keyframes fade-up {
@@ -255,53 +363,41 @@
 
   <main class="stage" id="stage" aria-live="polite" hidden>
     <div class="art" aria-hidden="true">
-      <div class="rose-glow"></div>
-      <span class="sparkle one" style="--delay: 1.8s">✦</span>
-      <span class="sparkle two" style="--delay: 1.95s">✧</span>
-      <span class="sparkle three" style="--delay: 2.1s">✦</span>
-      <span class="sparkle four" style="--delay: 2.25s">✧</span>
-      <span class="dust" style="--x: -88px; --y: -74px; --delay: 450ms; --size: 4px"></span>
-      <span class="dust" style="--x: -54px; --y: -96px; --delay: 520ms; --size: 3px; --color: #ff9eae"></span>
-      <span class="dust" style="--x: 64px; --y: -88px; --delay: 610ms; --size: 5px"></span>
-      <span class="dust" style="--x: 92px; --y: -42px; --delay: 680ms; --size: 3px; --color: #ff8fa5"></span>
-      <span class="dust" style="--x: -102px; --y: 6px; --delay: 730ms; --size: 4px; --color: #ffc0b2"></span>
-      <span class="dust" style="--x: 100px; --y: 18px; --delay: 790ms; --size: 4px"></span>
-      <span class="dust" style="--x: -72px; --y: 66px; --delay: 860ms; --size: 3px; --color: #ff91a8"></span>
-      <span class="dust" style="--x: 76px; --y: 78px; --delay: 920ms; --size: 5px"></span>
-      <span class="dust" style="--x: -40px; --y: 102px; --delay: 990ms; --size: 3px; --color: #ffc0b2"></span>
-      <span class="dust" style="--x: 42px; --y: 108px; --delay: 1060ms; --size: 4px; --color: #ff8fa5"></span>
-      <svg class="rose" viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="stemGradient" x1="102" y1="126" x2="104" y2="229" gradientUnits="userSpaceOnUse">
-            <stop stop-color="#7CD18C"/><stop offset="1" stop-color="#327B55"/>
-          </linearGradient>
-          <linearGradient id="leafGradient" x1="80" y1="155" x2="126" y2="188" gradientUnits="userSpaceOnUse">
-            <stop stop-color="#B3E995"/><stop offset="1" stop-color="#43885B"/>
-          </linearGradient>
-          <linearGradient id="petalLight" x1="68" y1="67" x2="102" y2="118" gradientUnits="userSpaceOnUse">
-            <stop stop-color="#FFB1BC"/><stop offset=".55" stop-color="#F34F70"/><stop offset="1" stop-color="#B7194B"/>
-          </linearGradient>
-          <linearGradient id="petalDark" x1="126" y1="70" x2="94" y2="119" gradientUnits="userSpaceOnUse">
-            <stop stop-color="#FF9DAE"/><stop offset=".55" stop-color="#E83965"/><stop offset="1" stop-color="#98143E"/>
-          </linearGradient>
-        </defs>
-        <path class="stem" d="M101 113C100 151 106 186 102 227" stroke="url(#stemGradient)" stroke-width="7" stroke-linecap="round"/>
-        <path class="leaf left" d="M101 172C74 145 52 151 50 161C65 181 83 187 102 179" fill="url(#leafGradient)" stroke="#B3E995" stroke-width="1.5"/>
-        <path class="leaf right" d="M103 194C124 165 147 167 151 177C139 197 121 205 103 201" fill="url(#leafGradient)" stroke="#B3E995" stroke-width="1.5"/>
-        <path d="M54 161C70 166 84 172 99 178" stroke="#D2F3A9" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>
-        <path d="M147 177C132 183 118 192 106 199" stroke="#D2F3A9" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>
-        <path class="petal petal-outer-left" d="M101 112C77 110 54 95 59 72C63 53 80 43 94 52C108 61 108 83 101 112Z" fill="url(#petalLight)" stroke="#FFD0D2" stroke-opacity=".55" stroke-width="1.5"/>
-        <path class="petal petal-outer-right" d="M101 112C125 111 148 96 143 73C139 53 122 43 108 52C94 61 94 84 101 112Z" fill="url(#petalDark)" stroke="#FFC1CB" stroke-opacity=".5" stroke-width="1.5"/>
-        <path class="petal petal-mid-left" d="M101 111C81 105 71 88 78 69C84 54 98 55 105 68C112 80 108 96 101 111Z" fill="url(#petalDark)" stroke="#FFD0D2" stroke-opacity=".58" stroke-width="1.5"/>
-        <path class="petal petal-mid-right" d="M101 111C121 105 131 88 124 69C118 54 104 55 97 68C90 80 94 96 101 111Z" fill="url(#petalLight)" stroke="#FFC1CB" stroke-opacity=".6" stroke-width="1.5"/>
-        <path class="petal petal-inner-left" d="M101 109C88 100 87 83 95 72C100 65 108 70 109 80C111 90 107 101 101 109Z" fill="#FF92A7" stroke="#FFD8D8" stroke-opacity=".65" stroke-width="1.4"/>
-        <path class="petal petal-inner-right" d="M101 109C114 100 115 83 107 72C102 65 94 70 93 80C91 90 95 101 101 109Z" fill="#D82E5A" stroke="#FFB8C2" stroke-opacity=".65" stroke-width="1.4"/>
-        <path class="petal petal-center" d="M101 108C94 101 96 87 102 81C108 87 109 100 101 108Z" fill="#FF6F89" stroke="#FFD5D7" stroke-width="1.2"/>
-      </svg>
+      <div class="halo"></div>
+      <div class="certificate">
+        <div class="cert-inner"></div>
+        <div class="cert-star">✦</div>
+        <div class="cert-title">МОЛОДЕЦ!</div>
+        <div class="cert-line one"></div>
+        <div class="cert-line two"></div>
+        <div class="cert-seal">✓</div>
+      </div>
+      <div class="ribbon"></div>
+      <div class="cap">
+        <div class="cap-top"></div>
+        <div class="cap-base"></div>
+        <div class="tassel"></div>
+      </div>
+      <span class="sparkle one" style="--delay: 1.15s">✦</span>
+      <span class="sparkle two" style="--delay: 1.35s">✧</span>
+      <span class="sparkle three" style="--delay: 1.55s">✦</span>
+      <span class="sparkle four" style="--delay: 1.7s">✧</span>
+      <span class="confetti" style="--x: -105px; --y: -110px; --spin: 190deg; --delay: 500ms; --color: #ffcf70"></span>
+      <span class="confetti" style="--x: -78px; --y: -132px; --spin: -230deg; --delay: 620ms; --color: #ff8296; --w: 6px; --h: 14px"></span>
+      <span class="confetti" style="--x: -28px; --y: -145px; --spin: 280deg; --delay: 720ms; --color: #9fe3ff"></span>
+      <span class="confetti" style="--x: 30px; --y: -139px; --spin: -170deg; --delay: 560ms; --color: #c7a6ff; --w: 5px; --h: 13px"></span>
+      <span class="confetti" style="--x: 88px; --y: -120px; --spin: 240deg; --delay: 680ms; --color: #ffe58b"></span>
+      <span class="confetti" style="--x: 112px; --y: -72px; --spin: -280deg; --delay: 810ms; --color: #ff8296; --w: 6px; --h: 14px"></span>
+      <span class="confetti" style="--x: 122px; --y: -18px; --spin: 180deg; --delay: 740ms; --color: #9fe3ff"></span>
+      <span class="confetti" style="--x: 105px; --y: 52px; --spin: -210deg; --delay: 880ms; --color: #ffcf70; --w: 5px; --h: 13px"></span>
+      <span class="confetti" style="--x: 65px; --y: 101px; --spin: 260deg; --delay: 980ms; --color: #c7a6ff"></span>
+      <span class="confetti" style="--x: -62px; --y: 108px; --spin: -190deg; --delay: 920ms; --color: #ff8296; --w: 6px; --h: 14px"></span>
+      <span class="confetti" style="--x: -112px; --y: 58px; --spin: 220deg; --delay: 790ms; --color: #ffe58b"></span>
+      <span class="confetti" style="--x: -125px; --y: -18px; --spin: -260deg; --delay: 640ms; --color: #9fe3ff; --w: 5px; --h: 13px"></span>
     </div>
 
-    <h1 class="message">Ты настолько красивая,</h1>
-    <p class="subtext">что даже эта роза — ничто перед тобой.</p>
+    <h1 class="message">Поздравляю со сдачей зачёта!</h1>
+    <p class="subtext">Я знал, что у тебя всё получится, любимка ❤️</p>
 
     <div class="controls">
       <button class="control" id="backBtn" type="button">Назад</button>
@@ -314,8 +410,8 @@
     const tg = window.Telegram?.WebApp;
     tg?.ready();
     tg?.expand();
-    tg?.setHeaderColor?.("#100b12");
-    tg?.setBackgroundColor?.("#100b12");
+    tg?.setHeaderColor?.("#111026");
+    tg?.setBackgroundColor?.("#111026");
 
     const openBtn = document.getElementById("openBtn");
     const stage = document.getElementById("stage");
