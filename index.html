@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#111026" />
-  <title>Ты справилась!</title>
+  <meta name="theme-color" content="#10151f" />
+  <title>Я всё ещё хочу всё вернуть</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
       color-scheme: dark;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: #111026;
-      color: #fff;
+      background: #10151f;
+      color: #e8e9ed;
     }
 
     * { box-sizing: border-box; }
@@ -22,432 +22,91 @@
       min-height: 100svh;
       display: grid;
       place-items: center;
-      padding: 22px;
-      overflow: hidden;
+      padding: 24px;
       background:
-        radial-gradient(ellipse at 50% 38%, #39305d 0, #211d3c 37%, #111026 78%);
+        radial-gradient(ellipse at 50% 38%, #263143 0, #171e2a 48%, #10151f 82%);
     }
 
-    button {
-      font: inherit;
-      color: inherit;
-      cursor: pointer;
-    }
-
-    .open-button, .control {
-      border: 1px solid #ffffff35;
-      border-radius: 999px;
-      background: #ffffff12;
-      padding: 12px 20px;
-      transition: background 160ms ease, transform 160ms ease;
-    }
-
-    .open-button:hover, .control:hover {
-      background: #ffffff22;
-      transform: translateY(-1px);
-    }
-
-    .open-button:focus-visible, .control:focus-visible {
-      outline: 2px solid #ffe39a;
-      outline-offset: 3px;
-    }
-
-    .stage {
+    main {
       width: min(100%, 440px);
       text-align: center;
     }
 
-    .stage[hidden], [hidden] { display: none !important; }
-
-    .art {
-      position: relative;
-      width: 250px;
-      height: 245px;
-      margin: 0 auto 12px;
-      display: grid;
-      place-items: center;
-      perspective: 700px;
+    .illustration {
+      display: block;
+      width: min(100%, 340px);
+      height: auto;
+      margin: 0 auto 18px;
     }
 
-    .halo {
-      position: absolute;
-      width: 190px;
-      height: 190px;
-      border-radius: 50%;
-      background: #ffd86a30;
-      filter: blur(35px);
-      opacity: 0;
-    }
-
-    .certificate {
-      position: absolute;
-      z-index: 1;
-      width: 154px;
-      height: 182px;
-      top: 31px;
-      left: 48px;
-      border: 1px solid #fff0c5;
-      border-radius: 13px;
-      background: linear-gradient(145deg, #fff8df, #f8d98a 68%, #e8b957);
-      box-shadow: 0 15px 40px #09071988, inset 0 0 0 6px #fff4d9aa;
-      transform: rotate(-5deg);
-      opacity: 0;
-    }
-
-    .cert-inner {
-      position: absolute;
-      inset: 14px;
-      border: 1px solid #bb8b3f99;
-      border-radius: 7px;
-    }
-
-    .cert-star {
-      position: absolute;
-      top: 21px;
-      left: 0;
-      width: 100%;
-      color: #b27b2f;
-      font-size: 19px;
-    }
-
-    .cert-title {
-      position: absolute;
-      top: 53px;
-      left: 0;
-      width: 100%;
-      color: #674526;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-    }
-
-    .cert-line {
-      position: absolute;
-      left: 35px;
-      width: 84px;
-      height: 2px;
-      border-radius: 2px;
-      background: #b27b2f66;
-    }
-
-    .cert-line.one { top: 82px; }
-    .cert-line.two { top: 93px; left: 45px; width: 64px; }
-    .cert-seal {
-      position: absolute;
-      left: 57px;
-      bottom: 20px;
-      width: 30px;
-      height: 30px;
-      display: grid;
-      place-items: center;
-      border: 2px solid #c78d36;
-      border-radius: 50%;
-      color: #9c6428;
-      font-size: 16px;
-      box-shadow: 0 0 0 3px #dcae5b55;
-    }
-
-    .ribbon {
-      position: absolute;
-      z-index: 2;
-      top: 156px;
-      left: 155px;
-      width: 42px;
-      height: 60px;
-      background: linear-gradient(90deg, #f77a83, #d83a66);
-      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
-      filter: drop-shadow(0 5px 8px #170e2f66);
-      opacity: 0;
-    }
-
-    .cap {
-      position: absolute;
-      z-index: 3;
-      top: 24px;
-      left: 72px;
-      width: 112px;
-      height: 76px;
-      opacity: 0;
-      transform-origin: center bottom;
-    }
-
-    .cap-top {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 112px;
-      height: 43px;
-      background: linear-gradient(145deg, #3c72cf, #25469d 65%, #1b347c);
-      clip-path: polygon(50% 0, 100% 48%, 50% 100%, 0 48%);
-      filter: drop-shadow(0 6px 6px #09071966);
-    }
-
-    .cap-base {
-      position: absolute;
-      top: 37px;
-      left: 24px;
-      width: 64px;
-      height: 19px;
-      border-radius: 4px 4px 50% 50%;
-      background: linear-gradient(#477de0, #24418f);
-    }
-
-    .tassel {
-      position: absolute;
-      top: 18px;
-      right: 4px;
-      width: 3px;
-      height: 44px;
-      border-radius: 3px;
-      background: #ffd86a;
-      transform: rotate(-22deg);
-      transform-origin: top;
-    }
-
-    .tassel::after {
-      content: "";
-      position: absolute;
-      bottom: -5px;
-      left: -3px;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #ffe59a;
-      box-shadow: 0 0 12px #ffd86a;
-    }
-
-    .confetti {
-      position: absolute;
-      z-index: 4;
-      top: 48%;
-      left: 50%;
-      width: var(--w, 7px);
-      height: var(--h, 12px);
-      border-radius: 2px;
-      background: var(--color);
-      opacity: 0;
-      transform: translate(-50%, -50%) scale(.3);
-    }
-
-    .sparkle {
-      position: absolute;
-      z-index: 5;
-      color: #ffe39a;
-      font-size: 20px;
-      opacity: 0;
-    }
-
-    .sparkle.one { top: 35px; left: 22px; }
-    .sparkle.two { top: 75px; right: 16px; }
-    .sparkle.three { bottom: 30px; left: 35px; }
-    .sparkle.four { bottom: 46px; right: 25px; }
-
-    .message {
+    h1 {
       margin: 0;
-      font-size: clamp(25px, 7vw, 35px);
-      line-height: 1.2;
-      font-weight: 800;
+      color: #e3e4e9;
+      font-size: clamp(25px, 7vw, 34px);
+      line-height: 1.35;
+      font-weight: 600;
       text-wrap: balance;
-      background: linear-gradient(100deg, #fff7da, #ffd66f 45%, #fff0be 72%, #ffb6c1);
-      color: transparent;
-      background-clip: text;
-      -webkit-background-clip: text;
-    }
-
-    .subtext {
-      margin: 14px 0 0;
-      color: #eee9ff;
-      font-size: 17px;
-      line-height: 1.5;
-      text-wrap: balance;
-    }
-
-    .controls {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 26px;
-    }
-
-    .control { padding: 10px 16px; }
-
-    .stage.is-visible .halo { animation: halo-appear 1.2s 400ms ease-out both, halo-pulse 2.8s 1.6s ease-in-out infinite alternate; }
-    .stage.is-visible .certificate { animation: paper-unfurl 900ms 250ms cubic-bezier(.16,.85,.25,1.15) both; }
-    .stage.is-visible .ribbon { animation: ribbon-drop 650ms 700ms cubic-bezier(.2,.8,.25,1.2) both; }
-    .stage.is-visible .cap { animation: cap-arrive 800ms 950ms cubic-bezier(.17,.85,.25,1.3) both; }
-    .stage.is-visible .tassel { animation: tassel-swing 1.4s 1.7s ease-in-out infinite alternate; }
-    .stage.is-visible .confetti { animation: confetti-burst 1.5s var(--delay) cubic-bezier(.12,.72,.2,1) both; }
-    .stage.is-visible .sparkle { animation: sparkle-pop 550ms var(--delay) ease-out both, sparkle-twinkle 1.8s 2s ease-in-out infinite alternate; }
-    .stage.is-visible .message { animation: text-arrive 850ms 1550ms cubic-bezier(.16,.85,.25,1) both; }
-    .stage.is-visible .subtext { animation: text-arrive 750ms 1900ms cubic-bezier(.16,.85,.25,1) both; }
-    .stage.is-visible .controls { animation: fade-up 550ms 2300ms both; }
-    .stage.is-dissolving { animation: dissolve 700ms ease-in forwards; }
-
-    @keyframes paper-unfurl {
-      0% { opacity: 0; transform: translateY(36px) rotateX(-70deg) rotate(-12deg) scale(.72); filter: blur(8px); }
-      72% { opacity: 1; transform: translateY(-5px) rotateX(8deg) rotate(2deg) scale(1.04); filter: blur(0); }
-      100% { opacity: 1; transform: translateY(0) rotateX(0) rotate(-5deg) scale(1); }
-    }
-
-    @keyframes ribbon-drop {
-      from { opacity: 0; transform: translateY(-35px) rotate(18deg) scale(.5); }
-      75% { opacity: 1; transform: translateY(5px) rotate(-5deg) scale(1.08); }
-      to { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
-    }
-
-    @keyframes cap-arrive {
-      0% { opacity: 0; transform: translateY(54px) rotate(-24deg) scale(.45); filter: blur(7px); }
-      68% { opacity: 1; transform: translateY(-8px) rotate(8deg) scale(1.08); filter: blur(0); }
-      100% { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
-    }
-
-    @keyframes tassel-swing {
-      from { transform: rotate(-22deg); }
-      to { transform: rotate(12deg); }
-    }
-
-    @keyframes confetti-burst {
-      0% { opacity: 0; transform: translate(-50%, -50%) scale(.25) rotate(0); }
-      12% { opacity: 1; }
-      72% { opacity: 1; }
-      100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(1) rotate(var(--spin)); }
-    }
-
-    @keyframes sparkle-pop {
-      from { opacity: 0; transform: scale(.1) rotate(-40deg); }
-      to { opacity: .95; transform: scale(1) rotate(0); }
-    }
-
-    @keyframes sparkle-twinkle {
-      from { opacity: .45; transform: scale(.85) rotate(-8deg); }
-      to { opacity: 1; transform: scale(1.15) rotate(8deg); }
-    }
-
-    @keyframes halo-appear {
-      from { opacity: 0; transform: scale(.4); }
-      to { opacity: .85; transform: scale(1); }
-    }
-
-    @keyframes halo-pulse {
-      from { opacity: .5; transform: scale(.94); }
-      to { opacity: .95; transform: scale(1.08); }
-    }
-
-    @keyframes text-arrive {
-      from { opacity: 0; transform: translateY(25px) scale(.97); filter: blur(5px); }
-      75% { opacity: 1; transform: translateY(-2px) scale(1.01); filter: blur(0); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    @keyframes fade-up {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes dissolve {
-      to { opacity: 0; filter: blur(12px); transform: scale(.94); }
     }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: .01ms !important;
         animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
       }
     }
   </style>
 </head>
 <body>
-  <button class="open-button" id="openBtn" type="button">Открыть</button>
+  <main>
+    <svg class="illustration" viewBox="0 0 340 280" role="img" aria-labelledby="picture-title">
+      <title id="picture-title">Одинокий силуэт у окна в дождливый вечер</title>
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#344257" />
+          <stop offset="1" stop-color="#1c2635" />
+        </linearGradient>
+        <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#34475b" />
+          <stop offset="1" stop-color="#202d3d" />
+        </linearGradient>
+        <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+          <feGaussianBlur stdDeviation="12" />
+        </filter>
+      </defs>
 
-  <main class="stage" id="stage" aria-live="polite" hidden>
-    <div class="art" aria-hidden="true">
-      <div class="halo"></div>
-      <div class="certificate">
-        <div class="cert-inner"></div>
-        <div class="cert-star">✦</div>
-        <div class="cert-title">МОЛОДЕЦ!</div>
-        <div class="cert-line one"></div>
-        <div class="cert-line two"></div>
-        <div class="cert-seal">✓</div>
-      </div>
-      <div class="ribbon"></div>
-      <div class="cap">
-        <div class="cap-top"></div>
-        <div class="cap-base"></div>
-        <div class="tassel"></div>
-      </div>
-      <span class="sparkle one" style="--delay: 1.15s">✦</span>
-      <span class="sparkle two" style="--delay: 1.35s">✧</span>
-      <span class="sparkle three" style="--delay: 1.55s">✦</span>
-      <span class="sparkle four" style="--delay: 1.7s">✧</span>
-      <span class="confetti" style="--x: -105px; --y: -110px; --spin: 190deg; --delay: 500ms; --color: #ffcf70"></span>
-      <span class="confetti" style="--x: -78px; --y: -132px; --spin: -230deg; --delay: 620ms; --color: #ff8296; --w: 6px; --h: 14px"></span>
-      <span class="confetti" style="--x: -28px; --y: -145px; --spin: 280deg; --delay: 720ms; --color: #9fe3ff"></span>
-      <span class="confetti" style="--x: 30px; --y: -139px; --spin: -170deg; --delay: 560ms; --color: #c7a6ff; --w: 5px; --h: 13px"></span>
-      <span class="confetti" style="--x: 88px; --y: -120px; --spin: 240deg; --delay: 680ms; --color: #ffe58b"></span>
-      <span class="confetti" style="--x: 112px; --y: -72px; --spin: -280deg; --delay: 810ms; --color: #ff8296; --w: 6px; --h: 14px"></span>
-      <span class="confetti" style="--x: 122px; --y: -18px; --spin: 180deg; --delay: 740ms; --color: #9fe3ff"></span>
-      <span class="confetti" style="--x: 105px; --y: 52px; --spin: -210deg; --delay: 880ms; --color: #ffcf70; --w: 5px; --h: 13px"></span>
-      <span class="confetti" style="--x: 65px; --y: 101px; --spin: 260deg; --delay: 980ms; --color: #c7a6ff"></span>
-      <span class="confetti" style="--x: -62px; --y: 108px; --spin: -190deg; --delay: 920ms; --color: #ff8296; --w: 6px; --h: 14px"></span>
-      <span class="confetti" style="--x: -112px; --y: 58px; --spin: 220deg; --delay: 790ms; --color: #ffe58b"></span>
-      <span class="confetti" style="--x: -125px; --y: -18px; --spin: -260deg; --delay: 640ms; --color: #9fe3ff; --w: 5px; --h: 13px"></span>
-    </div>
+      <ellipse cx="170" cy="248" rx="122" ry="14" fill="#080b11" opacity=".5" />
+      <rect x="62" y="22" width="216" height="205" rx="7" fill="#0d121b" />
+      <rect x="70" y="30" width="200" height="189" rx="3" fill="url(#sky)" />
+      <circle cx="220" cy="82" r="21" fill="#d2c6b7" opacity=".16" filter="url(#glow)" />
+      <circle cx="220" cy="82" r="12" fill="#c5c8c9" opacity=".55" />
 
-    <h1 class="message">Поздравляю со сдачей зачёта!</h1>
-    <p class="subtext">Я знал, что у тебя всё получится, любимка ❤️</p>
+      <path d="M70 149 112 113l30 29 37-47 45 49 25-22 21 19v78H70Z" fill="#182230" />
+      <path d="M70 172 109 139l27 22 42-34 42 36 30-24 20 18v62H70Z" fill="#121a26" />
 
-    <div class="controls">
-      <button class="control" id="backBtn" type="button">Назад</button>
-      <button class="control" id="replayBtn" type="button">Повторить</button>
-      <button class="control" id="dissolveBtn" type="button">Растворение</button>
-    </div>
+      <g stroke="#9eafbd" stroke-linecap="round" opacity=".35">
+        <path d="m91 48-9 25M126 37l-9 25M160 59l-9 25M196 42l-9 25M244 49l-9 25" />
+        <path d="m105 94-9 25M148 104l-9 25M184 94l-9 25M229 107l-9 25M257 82l-9 25" />
+      </g>
+
+      <path d="M168 30v189M70 125h200" stroke="#0d121b" stroke-width="7" opacity=".9" />
+      <path d="M54 227h232" stroke="#080b11" stroke-width="12" stroke-linecap="round" />
+      <path d="M112 227h132l-16 11H128Z" fill="#202a38" />
+
+      <path d="M172 175c0-13 8-23 20-23s20 10 20 23v43h-40Z" fill="#111720" />
+      <circle cx="192" cy="145" r="13" fill="#111720" />
+      <path d="M179 149c6 3 15 3 25 0" fill="none" stroke="#687587" stroke-width="2" opacity=".55" />
+      <path d="M178 217h31v10h-31Z" fill="#111720" />
+    </svg>
+
+    <h1>Если ты всё-таки однажды зашла сюда, я всё ещё хочу всё вернуть.</h1>
   </main>
 
   <script>
     const tg = window.Telegram?.WebApp;
     tg?.ready();
     tg?.expand();
-    tg?.setHeaderColor?.("#111026");
-    tg?.setBackgroundColor?.("#111026");
-
-    const openBtn = document.getElementById("openBtn");
-    const stage = document.getElementById("stage");
-    const backBtn = document.getElementById("backBtn");
-    const replayBtn = document.getElementById("replayBtn");
-    const dissolveBtn = document.getElementById("dissolveBtn");
-
-    function showStage() {
-      stage.hidden = false;
-      openBtn.hidden = true;
-      stage.classList.remove("is-dissolving", "is-visible");
-      void stage.offsetWidth;
-      stage.classList.add("is-visible");
-    }
-
-    function hideStage() {
-      stage.hidden = true;
-      stage.classList.remove("is-visible", "is-dissolving");
-      openBtn.hidden = false;
-      openBtn.focus();
-    }
-
-    openBtn.addEventListener("click", showStage);
-    replayBtn.addEventListener("click", showStage);
-    backBtn.addEventListener("click", hideStage);
-
-    dissolveBtn.addEventListener("click", () => {
-      stage.classList.remove("is-visible");
-      stage.classList.add("is-dissolving");
-    });
-
-    stage.addEventListener("animationend", (event) => {
-      if (event.target === stage && event.animationName === "dissolve") {
-        hideStage();
-      }
-    });
+    tg?.setHeaderColor?.("#10151f");
+    tg?.setBackgroundColor?.("#10151f");
   </script>
 </body>
 </html>
