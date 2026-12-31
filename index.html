@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#10151f" />
-  <title>Я всё ещё хочу всё вернуть</title>
+  <meta name="theme-color" content="#101b2b" />
+  <title>С Новым годом!</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
       color-scheme: dark;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: #10151f;
-      color: #e8e9ed;
+      background: #101b2b;
+      color: #f5f1e8;
     }
 
     * { box-sizing: border-box; }
@@ -23,8 +23,9 @@
       display: grid;
       place-items: center;
       padding: 24px;
+      overflow: hidden;
       background:
-        radial-gradient(ellipse at 50% 38%, #263143 0, #171e2a 48%, #10151f 82%);
+        radial-gradient(ellipse at 50% 43%, #253c4c 0, #17283b 45%, #101b2b 82%);
     }
 
     main {
@@ -36,16 +37,74 @@
       display: block;
       width: min(100%, 340px);
       height: auto;
-      margin: 0 auto 18px;
+      margin: 0 auto 10px;
+      overflow: visible;
     }
+
+    .tree {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: tree-sway 4s ease-in-out infinite alternate;
+    }
+
+    .star {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: star-glow 1.8s ease-in-out infinite alternate;
+    }
+
+    .light {
+      animation: light-twinkle 1.6s ease-in-out infinite alternate;
+    }
+
+    .light:nth-of-type(2n) { animation-delay: 450ms; }
+    .light:nth-of-type(3n) { animation-delay: 900ms; }
+
+    .snowflake {
+      animation: snowfall 3.8s ease-in infinite;
+    }
+
+    .snowflake:nth-of-type(2n) { animation-delay: 1.2s; }
+    .snowflake:nth-of-type(3n) { animation-delay: 2.4s; }
 
     h1 {
       margin: 0;
-      color: #e3e4e9;
-      font-size: clamp(25px, 7vw, 34px);
-      line-height: 1.35;
-      font-weight: 600;
+      color: #ffe6a3;
+      font-size: clamp(30px, 8vw, 40px);
+      line-height: 1.2;
+      font-weight: 750;
       text-wrap: balance;
+      text-shadow: 0 2px 22px #f8c96944;
+    }
+
+    p {
+      margin: 14px auto 0;
+      max-width: 390px;
+      color: #e5e8ed;
+      font-size: clamp(18px, 5vw, 21px);
+      line-height: 1.55;
+      text-wrap: balance;
+    }
+
+    @keyframes tree-sway {
+      from { transform: rotate(-1deg); }
+      to { transform: rotate(1deg); }
+    }
+
+    @keyframes star-glow {
+      from { opacity: .72; transform: scale(.92); }
+      to { opacity: 1; transform: scale(1.12); }
+    }
+
+    @keyframes light-twinkle {
+      from { opacity: .48; filter: drop-shadow(0 0 1px currentColor); }
+      to { opacity: 1; filter: drop-shadow(0 0 7px currentColor); }
+    }
+
+    @keyframes snowfall {
+      0% { opacity: 0; transform: translateY(-8px); }
+      20% { opacity: .9; }
+      100% { opacity: 0; transform: translateY(34px); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -58,55 +117,77 @@
 </head>
 <body>
   <main>
-    <svg class="illustration" viewBox="0 0 340 280" role="img" aria-labelledby="picture-title">
-      <title id="picture-title">Одинокий силуэт у окна в дождливый вечер</title>
+    <svg class="illustration" viewBox="0 0 340 300" role="img" aria-labelledby="picture-title">
+      <title id="picture-title">Украшенная ёлка под падающим снегом</title>
       <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#344257" />
-          <stop offset="1" stop-color="#1c2635" />
+        <linearGradient id="pine" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#36846d" />
+          <stop offset="1" stop-color="#155344" />
         </linearGradient>
-        <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#34475b" />
-          <stop offset="1" stop-color="#202d3d" />
-        </linearGradient>
-        <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
-          <feGaussianBlur stdDeviation="12" />
+        <filter id="soft-glow" x="-100%" y="-100%" width="300%" height="300%">
+          <feGaussianBlur stdDeviation="5" />
         </filter>
       </defs>
 
-      <ellipse cx="170" cy="248" rx="122" ry="14" fill="#080b11" opacity=".5" />
-      <rect x="62" y="22" width="216" height="205" rx="7" fill="#0d121b" />
-      <rect x="70" y="30" width="200" height="189" rx="3" fill="url(#sky)" />
-      <circle cx="220" cy="82" r="21" fill="#d2c6b7" opacity=".16" filter="url(#glow)" />
-      <circle cx="220" cy="82" r="12" fill="#c5c8c9" opacity=".55" />
+      <ellipse cx="170" cy="274" rx="94" ry="12" fill="#080e18" opacity=".5" />
 
-      <path d="M70 149 112 113l30 29 37-47 45 49 25-22 21 19v78H70Z" fill="#182230" />
-      <path d="M70 172 109 139l27 22 42-34 42 36 30-24 20 18v62H70Z" fill="#121a26" />
-
-      <g stroke="#9eafbd" stroke-linecap="round" opacity=".35">
-        <path d="m91 48-9 25M126 37l-9 25M160 59l-9 25M196 42l-9 25M244 49l-9 25" />
-        <path d="m105 94-9 25M148 104l-9 25M184 94l-9 25M229 107l-9 25M257 82l-9 25" />
+      <g fill="#eaf3ff" opacity=".78">
+        <circle class="snowflake" cx="57" cy="60" r="3" />
+        <circle class="snowflake" cx="273" cy="48" r="2.5" />
+        <circle class="snowflake" cx="83" cy="127" r="2" />
+        <circle class="snowflake" cx="294" cy="123" r="3" />
+        <circle class="snowflake" cx="43" cy="190" r="2.5" />
+        <circle class="snowflake" cx="264" cy="207" r="2" />
+        <circle class="snowflake" cx="108" cy="37" r="2" />
+        <circle class="snowflake" cx="230" cy="79" r="2" />
       </g>
 
-      <path d="M168 30v189M70 125h200" stroke="#0d121b" stroke-width="7" opacity=".9" />
-      <path d="M54 227h232" stroke="#080b11" stroke-width="12" stroke-linecap="round" />
-      <path d="M112 227h132l-16 11H128Z" fill="#202a38" />
+      <g class="tree">
+        <path d="m170 22 8 19 20 1-15 13 5 20-18-11-18 11 5-20-15-13 20-1Z" fill="#ffdf83" class="star" />
+        <path d="m170 28 7 15 16 1-12 10 4 16-15-9-15 9 4-16-12-10 16-1Z" fill="#fff0b7" opacity=".4" filter="url(#soft-glow)" />
 
-      <path d="M172 175c0-13 8-23 20-23s20 10 20 23v43h-40Z" fill="#111720" />
-      <circle cx="192" cy="145" r="13" fill="#111720" />
-      <path d="M179 149c6 3 15 3 25 0" fill="none" stroke="#687587" stroke-width="2" opacity=".55" />
-      <path d="M178 217h31v10h-31Z" fill="#111720" />
+        <path d="m170 60-40 55h24l-39 53h30l-43 62h136l-43-62h30l-39-53h24Z" fill="url(#pine)" stroke="#62a889" stroke-opacity=".3" stroke-width="2" />
+        <rect x="158" y="230" width="24" height="34" rx="3" fill="#805b43" />
+
+        <path d="M141 105c18 14 40 14 58 0M129 159c25 18 57 18 82 0M115 218c34 21 76 21 110 0" fill="none" stroke="#f4d98c" stroke-width="3" stroke-linecap="round" opacity=".75" />
+
+        <g fill="#ff6f79" color="#ff6f79">
+          <circle class="light" cx="149" cy="112" r="5" />
+          <circle class="light" cx="183" cy="118" r="5" />
+          <circle class="light" cx="134" cy="163" r="5" />
+          <circle class="light" cx="170" cy="170" r="5" />
+          <circle class="light" cx="200" cy="160" r="5" />
+          <circle class="light" cx="123" cy="216" r="5" />
+          <circle class="light" cx="156" cy="223" r="5" />
+          <circle class="light" cx="187" cy="222" r="5" />
+          <circle class="light" cx="218" cy="214" r="5" />
+        </g>
+        <g fill="#ffd166" color="#ffd166">
+          <circle class="light" cx="164" cy="91" r="4" />
+          <circle class="light" cx="160" cy="137" r="4" />
+          <circle class="light" cx="211" cy="186" r="4" />
+          <circle class="light" cx="142" cy="195" r="4" />
+        </g>
+        <g fill="#a8c7ff" color="#a8c7ff">
+          <circle class="light" cx="192" cy="145" r="4" />
+          <circle class="light" cx="179" cy="202" r="4" />
+          <circle class="light" cx="137" cy="183" r="4" />
+        </g>
+      </g>
+
+      <path d="M79 267c29 8 153 8 182 0" fill="none" stroke="#d8e8f4" stroke-width="3" stroke-linecap="round" opacity=".65" />
     </svg>
 
-    <h1>Если ты всё-таки однажды зашла сюда, я всё ещё хочу всё вернуть.</h1>
+    <h1>С Новым годом!</h1>
+    <p>Я всё ещё люблю тебя и надеюсь, что мы сможем что-то поменять.</p>
   </main>
 
   <script>
     const tg = window.Telegram?.WebApp;
     tg?.ready();
     tg?.expand();
-    tg?.setHeaderColor?.("#10151f");
-    tg?.setBackgroundColor?.("#10151f");
+    tg?.setHeaderColor?.("#101b2b");
+    tg?.setBackgroundColor?.("#101b2b");
   </script>
 </body>
 </html>
